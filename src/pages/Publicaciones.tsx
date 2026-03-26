@@ -1,9 +1,9 @@
-import { MainLayout } from '../components/MainLayout';
-import { useState, lazy, Suspense, useEffect } from 'react';
 import { useRouter } from 'expo-router';
-import { supabase } from '../supabaseClient';
+import { Calendar, Loader2, MapPin, Plus, Search } from 'lucide-react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { ClientOnly } from '../components/ClientOnly';
-import { MapPin, Calendar, Eye, Plus, Search, Loader2 } from 'lucide-react';
+import { MainLayout } from '../components/MainLayout';
+import { supabase } from '../supabaseClient';
 
 const MapaReportes = lazy(() => import('../components/mapa').then(m => ({ default: m.MapaReportes })));
 
@@ -37,7 +37,7 @@ export default function Publicaciones() {
     const navigate = (path: string) => router.push(path as any);
     const [searchTerm, setSearchTerm] = useState('');
     const [filterStatus, setFilterStatus] = useState<'all' | 'Completado' | 'En Proceso' | 'Pendiente'>('all');
-    
+
     const [denuncias, setDenuncias] = useState<Denuncia[]>([]);
     const [reportes, setReportes] = useState<Reporte[]>([]);
     const [loading, setLoading] = useState(true);
@@ -95,6 +95,7 @@ export default function Publicaciones() {
             <div className="space-y-6">
                 {/* Header */}
                 <div>
+                    <br />
                     <h1 className="text-4xl font-black text-[#0B2724] leading-tight">
                         Historial &amp; <span className="italic text-[#22C55E]">Mapa Público</span>
                     </h1>
@@ -102,7 +103,7 @@ export default function Publicaciones() {
                         Visualiza todas las denuncias comunitarias y las áreas que hemos recuperado y limpiado conjuntamente.
                     </p>
                 </div>
-                
+
                 {/* Zona de mapa */}
                 <div className="bg-white rounded-3xl border border-slate-100 shadow-lg p-5">
                     <div className="flex items-center justify-between mb-4">
@@ -140,11 +141,10 @@ export default function Publicaciones() {
                             <button
                                 key={status}
                                 onClick={() => setFilterStatus(status as any)}
-                                className={`px-5 py-3 rounded-2xl text-sm font-bold whitespace-nowrap transition-all ${
-                                    filterStatus === status
+                                className={`px-5 py-3 rounded-2xl text-sm font-bold whitespace-nowrap transition-all ${filterStatus === status
                                         ? 'bg-[#1A6B3C] text-white shadow-lg shadow-teal-900/20'
                                         : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
-                                }`}
+                                    }`}
                             >
                                 {status === 'all' ? 'Todos Unidos' : statusConfig[status]?.label || status}
                             </button>
@@ -172,15 +172,15 @@ export default function Publicaciones() {
                                 <div key={idx} className="group bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
                                     <div className="relative h-48 bg-slate-100 flex items-center justify-center">
                                         {item.link_bucket && typeof item.link_bucket === 'string' && item.link_bucket.trim() !== '' ? (
-                                            <img 
-                                                src={item.link_bucket} 
-                                                alt="Foto de la zona" 
-                                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                                            <img
+                                                src={item.link_bucket}
+                                                alt="Foto de la zona"
+                                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                                 onError={(e) => {
                                                     // Fallback to placeholder if original image is broken or fails to load
                                                     const target = e.target as HTMLImageElement;
                                                     target.onerror = null; // prevent infinite loop
-                                                    target.src = item.isReporte 
+                                                    target.src = item.isReporte
                                                         ? "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?q=80&w=600&auto=format&fit=crop"
                                                         : "https://images.unsplash.com/photo-1528323273322-d81458248d40?q=80&w=600&auto=format&fit=crop";
                                                     target.className = "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90";

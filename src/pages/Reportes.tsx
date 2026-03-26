@@ -1,13 +1,23 @@
-import { MainLayout } from '../components/MainLayout';
-import {
-    Info, Search, Camera, MapPin, Leaf, Trash2, Wind, AlertTriangle,
-    History, Send, Loader2, CheckCircle, Clock, XCircle, ChevronDown
-} from 'lucide-react';
 import { useRouter } from 'expo-router';
-import { useState, useEffect, useRef } from 'react';
+import {
+    AlertTriangle,
+    Camera,
+    CheckCircle, Clock,
+    History,
+    Info,
+    Leaf,
+    Loader2,
+    MapPin,
+    Search,
+    Send,
+    Trash2, Wind,
+    XCircle
+} from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { MainLayout } from '../components/MainLayout';
 import { supabase } from '../supabaseClient';
 import { getCurrentPosition, reverseGeocode } from '../utils/geoUtils';
-import { uploadFile, getFileFromInput } from '../utils/supabaseStorage';
+import { getFileFromInput, uploadFile } from '../utils/supabaseStorage';
 
 type TipoResiduo = 'contenedor' | 'suelta' | 'ilegal';
 type Prioridad = 'Alta' | 'Media' | 'Baja';
@@ -202,8 +212,10 @@ export const Reportes = () => {
             {/* ── Page Header ── */}
             <div className="flex items-start justify-between mb-8">
                 <div>
-                    <h1 className="text-4xl font-black text-slate-900 leading-tight mb-2">
-                        Crear Reporte de Residuos
+                    <br />
+                    <p className="text-xs font-bold text-teal-700 uppercase tracking-[0.2em] mb-2">Módulo Ciudadano</p>
+                    <h1 className="text-4xl font-black text-[#0B2724] leading-tight">
+                        Reportes de <span className="italic text-[#22C55E]"> Residuos</span>
                     </h1>
                     <p className="text-slate-500 text-sm max-w-sm leading-relaxed">
                         Ayúdanos a mantener nuestro ecosistema limpio. Tu reporte es vital para la

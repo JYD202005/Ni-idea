@@ -506,7 +506,7 @@ export const Home = () => {
               </span>
               <span className="text-[1.1rem] font-black text-teal-800">
                 {rachaMeses.length > 0 &&
-                rachaMeses[rachaMeses.length - 1].count >
+                  rachaMeses[rachaMeses.length - 1].count >
                   (rachaMeses[rachaMeses.length - 2]?.count || 0)
                   ? "Creciendo"
                   : "Estable"}

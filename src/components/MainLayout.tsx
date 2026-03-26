@@ -43,10 +43,10 @@ export const MainLayout = ({ children, scrollEnabled = true }: { children: React
 
     return (
         <div className="min-h-screen bg-slate-50 flex flex-col font-sans overflow-x-hidden">
-            {/* ══════ Single-Row AppBar ══════ */}
+            {/* ══════ Single-Row AppBar — Gradient ══════ */}
             <header 
                 style={{ 
-                    background: 'linear-gradient(135deg, #0f766e 0%, #115e59 40%, #064e3b 100%)',
+                    background: 'linear-gradient(135deg, #1a5c52 0%, #17504a 25%, #134a43 50%, #0f3f38 75%, #0b352f 100%)',
                     height: isDesktop ? 72 : 56,
                     paddingLeft: isDesktop ? 40 : 16,
                     paddingRight: isDesktop ? 40 : 16,
@@ -56,7 +56,7 @@ export const MainLayout = ({ children, scrollEnabled = true }: { children: React
                     display: 'flex',
                     alignItems: 'center',
                     gap: isDesktop ? 24 : 12,
-                    boxShadow: '0 4px 24px rgba(0,0,0,0.15)',
+                    boxShadow: '0 4px 24px rgba(0,0,0,0.2), 0 1px 0 rgba(255,255,255,0.05) inset',
                 }}
             >
                 {/* Logo */}
@@ -64,7 +64,7 @@ export const MainLayout = ({ children, scrollEnabled = true }: { children: React
                     style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', flexShrink: 0 }}
                     onClick={() => navigate("/")}
                 >
-                    <div style={{ backgroundColor: 'rgba(255,255,255,0.15)', padding: 6, borderRadius: 10, border: '1px solid rgba(255,255,255,0.1)' }}>
+                    <div style={{ backgroundColor: 'rgba(255,255,255,0.12)', padding: 6, borderRadius: 12, border: '1px solid rgba(255,255,255,0.08)' }}>
                         <img 
                             src={typeof GEMARLogo === 'string' ? GEMARLogo : (GEMARLogo?.uri || '')}
                             alt="GEMAR logo" 
@@ -78,9 +78,9 @@ export const MainLayout = ({ children, scrollEnabled = true }: { children: React
                     )}
                 </div>
 
-                {/* Navigation Links */}
+                {/* Navigation Links with Icons */}
                 {isDesktop && (
-                    <nav style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                    <nav style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
                         {navItems.map((item) => {
                             const isActive = activeNav === item.id;
                             return (
@@ -88,30 +88,38 @@ export const MainLayout = ({ children, scrollEnabled = true }: { children: React
                                     key={item.id}
                                     onClick={() => navigate(item.path)}
                                     style={{
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: 7,
                                         padding: '8px 18px',
-                                        fontSize: 14,
+                                        fontSize: 13,
                                         fontWeight: isActive ? 700 : 600,
-                                        color: isActive ? '#ffffff' : 'rgba(255,255,255,0.6)',
-                                        backgroundColor: isActive ? 'rgba(255,255,255,0.15)' : 'transparent',
-                                        borderRadius: 10,
+                                        color: isActive ? '#ffffff' : 'rgba(255,255,255,0.55)',
+                                        backgroundColor: isActive ? 'rgba(255,255,255,0.13)' : 'transparent',
+                                        borderRadius: 12,
                                         border: 'none',
                                         cursor: 'pointer',
-                                        transition: 'all 0.2s',
+                                        transition: 'all 0.25s ease',
                                         letterSpacing: 0.3,
                                     }}
                                     onMouseEnter={(e) => {
                                         if (!isActive) {
-                                            (e.target as HTMLElement).style.color = '#ffffff';
-                                            (e.target as HTMLElement).style.backgroundColor = 'rgba(255,255,255,0.1)';
+                                            const btn = e.currentTarget as HTMLElement;
+                                            btn.style.color = '#ffffff';
+                                            btn.style.backgroundColor = 'rgba(255,255,255,0.08)';
                                         }
                                     }}
                                     onMouseLeave={(e) => {
                                         if (!isActive) {
-                                            (e.target as HTMLElement).style.color = 'rgba(255,255,255,0.6)';
-                                            (e.target as HTMLElement).style.backgroundColor = 'transparent';
+                                            const btn = e.currentTarget as HTMLElement;
+                                            btn.style.color = 'rgba(255,255,255,0.55)';
+                                            btn.style.backgroundColor = 'transparent';
                                         }
                                     }}
                                 >
+                                    <span style={{ display: 'flex', alignItems: 'center', opacity: isActive ? 1 : 0.7 }}>
+                                        {item.icon}
+                                    </span>
                                     {item.label}
                                 </button>
                             );
@@ -243,45 +251,90 @@ export const MainLayout = ({ children, scrollEnabled = true }: { children: React
                 </div>
             </main>
 
-            {/* Mobile Bottom Navigation (Preserved unchanged) */}
+            {/* Mobile Bottom Navigation — Floating Gradient Pill */}
             {!isDesktop && (
-                <div className="fixed bottom-0 left-0 right-0 bg-[#165A54] flex justify-around items-center px-2 py-2 rounded-t-[2.5rem] z-50 pb-8 shadow-[0_-4px_20px_rgba(0,0,0,0.1)]">
-                    <button onClick={() => navigate("/")} className="flex flex-col items-center gap-1 p-2">
-                        <div className={`p-2 rounded-xl mb-0.5 ${activeNav === 'inicio' ? 'bg-white/20' : ''}`}>
-                            <HomeIcon className={`h-6 w-6 text-white ${activeNav !== 'inicio' ? 'opacity-60' : ''}`} strokeWidth={2.5} />
-                        </div>
-                        <span className={`text-[10px] text-white ${activeNav === 'inicio' ? 'font-bold' : 'font-semibold opacity-60'}`}>Inicio</span>
-                    </button>
-                    <button onClick={() => navigate("/reportes")} className="flex flex-col items-center gap-1 p-2">
-                        <div className={`p-2 rounded-xl mb-0.5 ${activeNav === 'reportes' ? 'bg-white/20' : ''}`}>
-                            <Blocks className={`h-6 w-6 text-white ${activeNav !== 'reportes' ? 'opacity-60' : ''}`} strokeWidth={activeNav === 'reportes' ? 2.5 : 2} />
-                        </div>
-                        <span className={`text-[10px] text-white ${activeNav === 'reportes' ? 'font-bold' : 'font-semibold opacity-60'}`}>Reportes</span>
-                    </button>
-                    <button onClick={() => navigate("/informes")} className="flex flex-col items-center gap-1 p-2">
-                        <div className={`p-2 rounded-xl mb-0.5 ${activeNav === 'informes' ? 'bg-white/20' : ''}`}>
-                            <NotebookPenIcon className={`h-6 w-6 text-white ${activeNav !== 'informes' ? 'opacity-60' : ''}`} strokeWidth={activeNav === 'informes' ? 2.5 : 2} />
-                        </div>
-                        <span className={`text-[10px] text-white ${activeNav === 'informes' ? 'font-bold' : 'font-semibold opacity-60'}`}>Informes</span>
-                    </button>
-                    <button onClick={() => navigate("/estadisticas")} className="flex flex-col items-center gap-1 p-2">
-                        <div className={`p-2 rounded-xl mb-0.5 ${activeNav === 'estadisticas' ? 'bg-white/20' : ''}`}>
-                            <GaugeCircle className={`h-6 w-6 text-white ${activeNav !== 'estadisticas' ? 'opacity-60' : ''}`} strokeWidth={activeNav === 'estadisticas' ? 2.5 : 2} />
-                        </div>
-                        <span className={`text-[10px] text-white ${activeNav === 'estadisticas' ? 'font-bold' : 'font-semibold opacity-60'}`}>Métricas</span>
-                    </button>
-                    <button onClick={() => navigate("/mensajes")} className="flex flex-col items-center gap-1 p-2">
-                        <div className={`p-2 rounded-xl mb-0.5 ${activeNav === 'mensajes' ? 'bg-white/20' : ''}`}>
-                            <MessageSquare className={`h-6 w-6 text-white ${activeNav !== 'mensajes' ? 'opacity-60' : ''}`} strokeWidth={activeNav === 'mensajes' ? 2.5 : 2} />
-                        </div>
-                        <span className={`text-[10px] text-white ${activeNav === 'mensajes' ? 'font-bold' : 'font-semibold opacity-60'}`}>Comunidad</span>
-                    </button>
-                    <button onClick={() => navigate("/configuracion")} className="flex flex-col items-center gap-1 p-2">
-                        <div className={`p-2 rounded-xl mb-0.5 ${activeNav === 'configuracion' ? 'bg-white/20' : ''}`}>
-                            <Settings className={`h-6 w-6 text-white ${activeNav !== 'configuracion' ? 'opacity-60' : ''}`} strokeWidth={activeNav === 'configuracion' ? 2.5 : 2} />
-                        </div>
-                        <span className={`text-[10px] text-white ${activeNav === 'configuracion' ? 'font-bold' : 'font-semibold opacity-60'}`}>Más</span>
-                    </button>
+                <div
+                    style={{
+                        position: 'fixed',
+                        bottom: 12,
+                        left: 12,
+                        right: 12,
+                        background: 'linear-gradient(135deg, #1a5c52 0%, #17504a 25%, #134a43 50%, #0f3f38 75%, #0b352f 100%)',
+                        borderRadius: 28,
+                        display: 'flex',
+                        justifyContent: 'space-around',
+                        alignItems: 'center',
+                        padding: '10px 6px 14px 6px',
+                        zIndex: 50,
+                        boxShadow: '0 8px 32px rgba(0,0,0,0.35), 0 2px 8px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.08)',
+                        backdropFilter: 'blur(20px)',
+                    }}
+                >
+                    {[
+                        { path: "/", id: "inicio", label: "Inicio", Icon: HomeIcon },
+                        { path: "/reportes", id: "reportes", label: "Reportes", Icon: Blocks },
+                        { path: "/informes", id: "informes", label: "Informes", Icon: NotebookPenIcon },
+                        { path: "/estadisticas", id: "estadisticas", label: "Métricas", Icon: GaugeCircle },
+                        { path: "/mensajes", id: "mensajes", label: "Comunidad", Icon: MessageSquare },
+                        { path: "/configuracion", id: "configuracion", label: "Más", Icon: Settings },
+                    ].map((item) => {
+                        const isActive = activeNav === item.id;
+                        return (
+                            <button
+                                key={item.id}
+                                onClick={() => navigate(item.path)}
+                                style={{
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    alignItems: 'center',
+                                    gap: 4,
+                                    padding: '6px 10px',
+                                    borderRadius: 16,
+                                    backgroundColor: isActive ? 'rgba(255,255,255,0.15)' : 'transparent',
+                                    border: 'none',
+                                    cursor: 'pointer',
+                                    transition: 'all 0.25s ease',
+                                    position: 'relative',
+                                }}
+                            >
+                                <item.Icon
+                                    size={22}
+                                    color="#ffffff"
+                                    strokeWidth={isActive ? 2.5 : 1.8}
+                                    style={{
+                                        opacity: isActive ? 1 : 0.55,
+                                        transition: 'all 0.25s ease',
+                                    }}
+                                />
+                                <span
+                                    style={{
+                                        fontSize: 10,
+                                        fontWeight: isActive ? 700 : 500,
+                                        color: '#ffffff',
+                                        opacity: isActive ? 1 : 0.55,
+                                        letterSpacing: 0.2,
+                                        transition: 'all 0.25s ease',
+                                    }}
+                                >
+                                    {item.label}
+                                </span>
+                                {/* Active indicator dot */}
+                                {isActive && (
+                                    <div
+                                        style={{
+                                            position: 'absolute',
+                                            bottom: 0,
+                                            width: 4,
+                                            height: 4,
+                                            borderRadius: '50%',
+                                            backgroundColor: '#34d399',
+                                            boxShadow: '0 0 6px rgba(52,211,153,0.6)',
+                                        }}
+                                    />
+                                )}
+                            </button>
+                        );
+                    })}
                 </div>
             )}
         </div>

@@ -150,8 +150,9 @@ export const Estadisticas = () => {
             {/* Header */}
             <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-14 gap-6">
                 <div className="flex flex-col gap-3 pt-10">
-                    <h1 className="text-[2.6rem] font-black text-slate-900 tracking-tight leading-tight">
-                        Estadísticas de <span className="text-teal-700 italic font-serif">Impacto</span>
+                    <br />
+                    <h1 className="text-4xl font-black text-[#0B2724] leading-tight">
+                        Estadísticas de <span className="italic text-[#22C55E]">Impacto</span>
                     </h1>
                     <p className="text-slate-500 text-sm mt-3 max-w-md leading-relaxed">
                         Métricas en tiempo real del rendimiento y participación comunitaria basadas en la base de datos de GEMAR.

@@ -1,12 +1,19 @@
-import { MainLayout } from '../components/MainLayout';
 import { useRouter } from 'expo-router';
-import { useState, useEffect } from 'react';
 import {
-    ArrowUpRight, ClipboardList, FileText, Trash2, Plus,
-    Loader2, CheckCircle, X, Upload, Package, AlertTriangle
+    AlertTriangle,
+    CheckCircle,
+    ClipboardList, FileText,
+    Loader2,
+    Package,
+    Plus,
+    Trash2,
+    Upload,
+    X
 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { MainLayout } from '../components/MainLayout';
 import { supabase } from '../supabaseClient';
-import { uploadFile, getFileFromInput } from '../utils/supabaseStorage';
+import { getFileFromInput, uploadFile } from '../utils/supabaseStorage';
 
 interface TipoDesecho {
     id_tipos_desechos: number;
@@ -205,8 +212,8 @@ export default function Informes() {
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-6">
                     <div>
                         <p className="text-xs font-bold text-teal-700 uppercase tracking-[0.2em] mb-2">Módulo Administrativo</p>
-                        <h1 className="text-3xl lg:text-[2.5rem] font-bold text-[#043d42] tracking-tight">
-                            Informes & Manifiestos
+                        <h1 className="text-4xl font-black text-[#0B2724] leading-tight">
+                            Informes &amp; <span className="italic text-[#22C55E]">Manifiestos</span>
                         </h1>
                     </div>
                     <button

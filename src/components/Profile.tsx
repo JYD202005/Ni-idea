@@ -1,5 +1,6 @@
+import { useRouter } from 'expo-router';
+import { HelpCircle, LogOut, Settings, User, X } from 'lucide-react';
 import { useEffect, useRef, type ReactNode } from 'react';
-import { User, HelpCircle, LogOut, X } from 'lucide-react';
 
 interface ProfileOption {
     id: number;
@@ -15,6 +16,8 @@ interface ProfilePanelProps {
 
 export const ProfilePanel = ({ onClose }: ProfilePanelProps) => {
     const panelRef = useRef<HTMLDivElement>(null);
+    const router = useRouter();
+    const navigate = (path: string) => router.push(path as any);
 
     useEffect(() => {
         const handleClick = (e: MouseEvent) => {
@@ -39,12 +42,42 @@ export const ProfilePanel = ({ onClose }: ProfilePanelProps) => {
             },
         },
         {
+            id: 2,
+            title: 'Ayuda y soporte',
+            description: 'Obtener ayuda y soporte técnico',
+            icon: <HelpCircle className="h-4 w-4 text-slate-500" strokeWidth={2.2} />,
+            action: () => {
+                console.log('Ir a Ayuda y soporte');
+                onClose();
+            },
+        },
+        {
+            id: 3,
+            title: 'Configuración',
+            description: 'Configuración de la cuenta',
+            icon: <Settings className="h-4 w-4 text-slate-500" strokeWidth={2.2} />,
+            action: () => {
+                navigate('/settings');
+                onClose();
+            },
+        },
+        {
             id: 4,
+            title: 'Accesibilidad',
+            description: 'Configuración de accesibilidad',
+            icon: <User className="h-4 w-4 text-slate-500" strokeWidth={2.2} />,
+            action: () => {
+                navigate('/accesibilidad');
+                onClose();
+            },
+        },
+        {
+            id: 5,
             title: 'Cerrar sesión',
             description: 'Finalizar sesión de usuario',
             icon: <LogOut className="h-4 w-4 text-red-500" strokeWidth={2.2} />,
             action: () => {
-                console.log('Cerrar sesión');
+                navigate('/login');
                 onClose();
             },
         },
